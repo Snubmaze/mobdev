@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Contacts</string>
+    <string name="permission_denied">Нет разрешения на чтение контактов</string>
+    <string name="unknown_name">Без имени</string>
+    <string name="not_available">Нет данных</string>
+    <string name="phone_label">Телефон: %s</string>
+    <string name="email_label">Email: %s</string>
+    <string name="close">Закрыть</string>
+</resources>
