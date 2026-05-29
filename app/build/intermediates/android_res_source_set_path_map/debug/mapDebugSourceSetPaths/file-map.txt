@@ -1,0 +1,7 @@
+ru.snubmaze.chatapp-pngs-0 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/build/generated/res/pngs/debug
+ru.snubmaze.chatapp-updated_navigation_xml-1 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/build/generated/updated_navigation_xml/debug
+ru.snubmaze.chatapp-packageDebugResources-2 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+ru.snubmaze.chatapp-packageDebugResources-3 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+ru.snubmaze.chatapp-debug-4 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/build/intermediates/merged_res/debug/mergeDebugResources
+ru.snubmaze.chatapp-debug-5 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/src/debug/res
+ru.snubmaze.chatapp-main-6 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/src/main/res

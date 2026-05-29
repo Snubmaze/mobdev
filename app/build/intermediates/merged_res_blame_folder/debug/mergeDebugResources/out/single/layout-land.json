@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "ru.snubmaze.chatapp-mergeDebugResources-53:/layout-land/activity_main.xml",
+        "source": "ru.snubmaze.chatapp-main-56:/layout-land/activity_main.xml"
+    },
+    {
+        "merged": "ru.snubmaze.chatapp-mergeDebugResources-53:/layout-land/fragment_login.xml",
+        "source": "ru.snubmaze.chatapp-main-56:/layout-land/fragment_login.xml"
+    }
+]
