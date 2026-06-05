@@ -23,4 +23,5 @@
     <string name="btn_ok">ОК</string>
     <string name="img_message_description">Картинка в сообщении</string>
     <string name="nav_back">Назад</string>
+    <string name="offline_banner">Нет подключения к сети</string>
 </resources>

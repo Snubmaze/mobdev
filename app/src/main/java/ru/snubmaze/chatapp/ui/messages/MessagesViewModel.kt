@@ -6,11 +6,18 @@ import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
+import ru.snubmaze.chatapp.ChatApplication
 import ru.snubmaze.chatapp.R
 import ru.snubmaze.chatapp.data.model.Message
+import ru.snubmaze.chatapp.data.model.MessageData
+import ru.snubmaze.chatapp.data.model.TextContent
 import ru.snubmaze.chatapp.repository.ChatRepository
+import java.time.Instant
 import ru.snubmaze.chatapp.repository.NetworkException
 import ru.snubmaze.chatapp.repository.ServerException
 import ru.snubmaze.chatapp.repository.UnauthorizedException
@@ -18,7 +25,9 @@ import ru.snubmaze.chatapp.repository.UnauthorizedException
 class MessagesViewModel(application: Application) : AndroidViewModel(application) {
 
     private val app: Application = application
-    private val repository = ChatRepository()
+    private val db = (application as ChatApplication).database
+    private val networkMonitor = (application as ChatApplication).networkMonitor
+    private val repository = ChatRepository(db)
     private val prefs = application.getSharedPreferences("auth", Context.MODE_PRIVATE)
 
     private val _messages = MutableLiveData<List<Message>>()
@@ -34,6 +43,7 @@ class MessagesViewModel(application: Application) : AndroidViewModel(application
     val sendSuccess: LiveData<Boolean> = _sendSuccess
     val scrollToBottom: LiveData<Unit> = _scrollToBottom
     val unauthorized: LiveData<Boolean> = _unauthorized
+    val isOnline: LiveData<Boolean> = networkMonitor.isAvailable.asLiveData(viewModelScope.coroutineContext)
 
     fun resetUnauthorized() { _unauthorized.value = false }
 
@@ -45,6 +55,17 @@ class MessagesViewModel(application: Application) : AndroidViewModel(application
 
     private var oldestKnownId: String = "0"
     private var hasMoreMessages: Boolean = true
+
+    init {
+        viewModelScope.launch {
+            networkMonitor.isAvailable
+                .drop(1)
+                .filter { it }
+                .collect {
+                    if (currentChannel.isNotEmpty()) loadMessages()
+                }
+        }
+    }
 
     fun setChannel(channelName: String) {
         if (currentChannel == channelName) return
@@ -97,7 +118,9 @@ class MessagesViewModel(application: Application) : AndroidViewModel(application
                     } else {
                         oldestKnownId = olderMessages.last().id
                         val current = _messages.value ?: emptyList()
-                        _messages.value = olderMessages.reversed() + current
+                        val existingIds = current.map { it.id }.toSet()
+                        val unique = olderMessages.reversed().filter { it.id !in existingIds }
+                        _messages.value = unique + current
                     }
                 },
                 onFailure = { handleError(it) }
@@ -117,7 +140,15 @@ class MessagesViewModel(application: Application) : AndroidViewModel(application
             result.fold(
                 onSuccess = {
                     _sendSuccess.value = true
-                    loadMessages()
+                    val sent = Message(
+                        id = "local_${System.currentTimeMillis()}",
+                        from = userName,
+                        to = currentChannel,
+                        data = MessageData(TextContent(text), null),
+                        time = Instant.now().toString()
+                    )
+                    _messages.value = (_messages.value ?: emptyList()) + sent
+                    _scrollToBottom.value = Unit
                 },
                 onFailure = { handleError(it) }
             )

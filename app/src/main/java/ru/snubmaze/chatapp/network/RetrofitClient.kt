@@ -6,10 +6,11 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
+import ru.snubmaze.chatapp.BuildConfig
 import ru.snubmaze.chatapp.data.api.ChatApi
 
 object RetrofitClient {
-    const val BASE_URL = "https://faerytea.name/"
+    val BASE_URL: String = BuildConfig.BASE_URL
 
     private val logging = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY

@@ -1,0 +1,9 @@
+ru.snubmaze.chatapp-prod-0 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/build/generated/res/pngs/prod/debug
+ru.snubmaze.chatapp-updated_navigation_xml-1 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/build/generated/updated_navigation_xml/prodDebug
+ru.snubmaze.chatapp-packageProdDebugResources-2 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/build/intermediates/incremental/prodDebug/packageProdDebugResources/merged.dir
+ru.snubmaze.chatapp-packageProdDebugResources-3 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/build/intermediates/incremental/prodDebug/packageProdDebugResources/stripped.dir
+ru.snubmaze.chatapp-prodDebug-4 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/build/intermediates/merged_res/prodDebug/mergeProdDebugResources
+ru.snubmaze.chatapp-debug-5 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/src/debug/res
+ru.snubmaze.chatapp-main-6 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/src/main/res
+ru.snubmaze.chatapp-prod-7 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/src/prod/res
+ru.snubmaze.chatapp-prodDebug-8 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/src/prodDebug/res

@@ -1,0 +1,9 @@
+ru.snubmaze.chatapp-mock-0 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/build/generated/res/pngs/mock/debug
+ru.snubmaze.chatapp-updated_navigation_xml-1 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/build/generated/updated_navigation_xml/mockDebug
+ru.snubmaze.chatapp-packageMockDebugResources-2 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/build/intermediates/incremental/mockDebug/packageMockDebugResources/merged.dir
+ru.snubmaze.chatapp-packageMockDebugResources-3 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/build/intermediates/incremental/mockDebug/packageMockDebugResources/stripped.dir
+ru.snubmaze.chatapp-mockDebug-4 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/build/intermediates/merged_res/mockDebug/mergeMockDebugResources
+ru.snubmaze.chatapp-debug-5 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/src/debug/res
+ru.snubmaze.chatapp-main-6 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/src/main/res
+ru.snubmaze.chatapp-mock-7 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/src/mock/res
+ru.snubmaze.chatapp-mockDebug-8 /Users/pavelpolyarus/Desktop/ИТМО/mobdev/lab3/MyApplication/app/src/mockDebug/res

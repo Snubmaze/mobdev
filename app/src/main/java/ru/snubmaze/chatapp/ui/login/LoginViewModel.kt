@@ -8,6 +8,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
+import ru.snubmaze.chatapp.ChatApplication
 import ru.snubmaze.chatapp.R
 import ru.snubmaze.chatapp.repository.ChatRepository
 import ru.snubmaze.chatapp.repository.InvalidCredentialsException
@@ -17,7 +18,8 @@ import ru.snubmaze.chatapp.repository.ServerException
 class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
     private val app: Application = application
-    private val repository = ChatRepository()
+    private val db = (application as ChatApplication).database
+    private val repository = ChatRepository(db)
 
     private val _loginState = MutableLiveData<LoginState>()
     val loginState: LiveData<LoginState> = _loginState

@@ -7,7 +7,10 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
+import ru.snubmaze.chatapp.ChatApplication
 import ru.snubmaze.chatapp.R
 import ru.snubmaze.chatapp.repository.ChatRepository
 import ru.snubmaze.chatapp.repository.NetworkException
@@ -17,7 +20,9 @@ import ru.snubmaze.chatapp.repository.UnauthorizedException
 class ChannelsViewModel(application: Application) : AndroidViewModel(application) {
 
     private val app: Application = application
-    private val repository = ChatRepository()
+    private val db = (application as ChatApplication).database
+    private val networkMonitor = (application as ChatApplication).networkMonitor
+    private val repository = ChatRepository(db)
     private val prefs = application.getSharedPreferences("auth", Context.MODE_PRIVATE)
 
     private val _channels = MutableLiveData<List<String>>()
@@ -36,6 +41,12 @@ class ChannelsViewModel(application: Application) : AndroidViewModel(application
 
     init {
         loadChannels()
+        viewModelScope.launch {
+            networkMonitor.isAvailable
+                .drop(1)
+                .filter { it }
+                .collect { loadChannels() }
+        }
     }
 
     fun loadChannels() {

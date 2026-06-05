@@ -110,6 +110,11 @@ class MessagesFragment : Fragment() {
             }
         }
 
+        viewModel.isOnline.observe(viewLifecycleOwner) { online ->
+            binding.sendButton.isEnabled = online
+            binding.offlineBanner.visibility = if (online) View.GONE else View.VISIBLE
+        }
+
         binding.sendButton.setOnClickListener {
             val text = binding.messageEditText.text?.toString()?.trim() ?: ""
             viewModel.sendMessage(text)
