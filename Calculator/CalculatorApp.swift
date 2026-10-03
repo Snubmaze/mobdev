@@ -8,7 +8,7 @@
 import SwiftUI
 
 @main
-struct CalculatorApp: App {
+struct CalculatorApp: App {    
     var body: some Scene {
         WindowGroup {
             ContentView()
